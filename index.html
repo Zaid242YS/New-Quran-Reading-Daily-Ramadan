@@ -1,0 +1,844 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل ختم القرآن في رمضان | Ramadan Quran Reading Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C9A84C;
+            --gold-light: #E8D48B;
+            --gold-dark: #8B6914;
+            --deep-green: #0B3D2E;
+            --green: #14532D;
+            --green-light: #1A6B3C;
+            --cream: #FDF8EE;
+            --cream-dark: #F5ECD7;
+            --ink: #1C1410;
+            --ink-light: #3D2E1F;
+            --border-ornate: #D4AF37;
+            --shadow-warm: rgba(139, 105, 20, 0.15);
+            --completed-bg: #E8F5E9;
+            --completed-border: #4CAF50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+            background: var(--cream);
+            color: var(--ink);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background Islamic Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(201, 168, 76, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(11, 61, 46, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            padding: 50px 20px 40px;
+            position: relative;
+        }
+
+        .bismillah {
+            font-family: 'Amiri Quran', 'Amiri', serif;
+            font-size: 2.4rem;
+            color: var(--gold-dark);
+            margin-bottom: 10px;
+            text-shadow: 0 1px 2px var(--shadow-warm);
+        }
+
+        .ornament-top {
+            width: 300px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 15px auto;
+            position: relative;
+        }
+
+        .ornament-top::before {
+            content: '✦';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--gold);
+            font-size: 1.2rem;
+            background: var(--cream);
+            padding: 0 10px;
+        }
+
+        .main-title {
+            font-family: 'Amiri', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--deep-green);
+            margin: 20px 0 5px;
+            line-height: 1.4;
+        }
+
+        .subtitle-en {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--gold-dark);
+            font-style: italic;
+            letter-spacing: 2px;
+            direction: ltr;
+            margin-bottom: 10px;
+        }
+
+        .year-badge {
+            display: inline-block;
+            background: var(--deep-green);
+            color: var(--gold-light);
+            padding: 6px 28px;
+            border-radius: 30px;
+            font-size: 1rem;
+            margin-top: 15px;
+            letter-spacing: 1px;
+        }
+
+        .progress-section {
+            text-align: center;
+            margin: 30px auto;
+            max-width: 600px;
+        }
+
+        .progress-bar-outer {
+            background: var(--cream-dark);
+            border: 1px solid var(--border-ornate);
+            border-radius: 20px;
+            height: 18px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar-inner {
+            height: 100%;
+            background: linear-gradient(90deg, var(--deep-green), var(--green-light), var(--gold));
+            border-radius: 20px;
+            transition: width 0.6s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            margin-top: 8px;
+            font-size: 0.95rem;
+            color: var(--ink-light);
+        }
+
+        .progress-text span {
+            color: var(--deep-green);
+            font-weight: 700;
+        }
+
+        /* Grid Layout */
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            margin: 30px 0 60px;
+        }
+
+        /* Day Card */
+        .day-card {
+            background: white;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .day-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px var(--shadow-warm);
+            border-color: var(--gold);
+        }
+
+        .day-card.completed {
+            border-color: var(--completed-border);
+            background: var(--completed-bg);
+        }
+
+        .day-card.completed .card-header {
+            background: linear-gradient(135deg, #2E7D32, #388E3C);
+        }
+
+        .day-card.completed .check-mark {
+            display: flex;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--deep-green), var(--green-light));
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .card-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+        }
+
+        .day-number {
+            color: var(--gold-light);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .day-number small {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            font-weight: 400;
+        }
+
+        .juz-badge {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .check-mark {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: white;
+            border-radius: 50%;
+            color: var(--completed-border);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .card-body {
+            padding: 18px 20px;
+        }
+
+        .surah-range {
+            font-family: 'Amiri Quran', 'Amiri', serif;
+            font-size: 1.5rem;
+            color: var(--deep-green);
+            text-align: center;
+            line-height: 2;
+            margin-bottom: 10px;
+            padding: 10px;
+            background: linear-gradient(to bottom, rgba(201, 168, 76, 0.05), transparent);
+            border-radius: 10px;
+        }
+
+        .details-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(201, 168, 76, 0.3);
+            font-size: 0.85rem;
+            color: var(--ink-light);
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .detail-icon {
+            font-size: 0.95rem;
+        }
+
+        /* Special Nights */
+        .day-card.special .card-header {
+            background: linear-gradient(135deg, #1A237E, #283593);
+        }
+
+        .day-card.special .card-header::after {
+            background: linear-gradient(90deg, #FFD54F, #FFF176, #FFD54F);
+        }
+
+        .special-badge {
+            display: none;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #FFD54F;
+            color: #1A237E;
+            font-size: 0.7rem;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .day-card.special .special-badge {
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            margin-top: 20px;
+        }
+
+        .footer-dua {
+            font-family: 'Amiri Quran', 'Amiri', serif;
+            font-size: 1.6rem;
+            color: var(--deep-green);
+            margin-bottom: 15px;
+            line-height: 2;
+        }
+
+        .footer-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--ink-light);
+            direction: ltr;
+            font-style: italic;
+        }
+
+        .credit {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #999;
+            direction: ltr;
+        }
+
+        /* Toggle Switch */
+        .toggle-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .reset-btn {
+            background: none;
+            border: 1px solid var(--gold);
+            color: var(--gold-dark);
+            padding: 8px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            direction: ltr;
+        }
+
+        .reset-btn:hover {
+            background: var(--gold);
+            color: white;
+        }
+
+        /* Legend */
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 15px 0;
+            font-size: 0.85rem;
+            color: var(--ink-light);
+            flex-wrap: wrap;
+            direction: ltr;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+        }
+
+        .legend-dot.pending {
+            background: white;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+        }
+
+        .legend-dot.done {
+            background: var(--completed-bg);
+            border: 1px solid var(--completed-border);
+        }
+
+        .legend-dot.special-legend {
+            background: #E8EAF6;
+            border: 1px solid #3F51B5;
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .main-title { font-size: 2.2rem; }
+            .bismillah { font-size: 1.8rem; }
+            .days-grid { grid-template-columns: 1fr; }
+            .surah-range { font-size: 1.3rem; }
+        }
+
+        /* Print Styles */
+        @media print {
+            .toggle-row, .progress-section { display: none; }
+            .day-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+            body { background: white; }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .day-card {
+            animation: fadeInUp 0.4s ease forwards;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <header class="header">
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="ornament-top"></div>
+        <h1 class="main-title">دليل ختم القرآن في رمضان</h1>
+        <div class="subtitle-en">Complete Quran Reading Guide for Ramadan</div>
+        <div class="year-badge">رمضان ١٤٤٧ هـ / 2026 م</div>
+    </header>
+
+    <!-- Progress -->
+    <div class="progress-section">
+        <div class="progress-bar-outer">
+            <div class="progress-bar-inner" id="progressBar"></div>
+        </div>
+        <div class="progress-text">
+            أكملت <span id="completedCount">0</span> من <span>30</span> جزءًا — <span id="progressPercent">0%</span>
+        </div>
+    </div>
+
+    <!-- Legend & Controls -->
+    <div class="legend">
+        <div class="legend-item"><div class="legend-dot pending"></div> لم يُقرأ بعد</div>
+        <div class="legend-item"><div class="legend-dot done"></div> تمّ بحمد الله ✓</div>
+        <div class="legend-item"><div class="legend-dot special-legend"></div> ليالي الوتر (ليلة القدر)</div>
+    </div>
+
+    <div class="toggle-row">
+        <button class="reset-btn" onclick="resetAll()">↻ Reset All Progress</button>
+    </div>
+
+    <!-- 30 Day Cards -->
+    <div class="days-grid" id="daysGrid"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-dua">اللَّهُمَّ اجْعَلِ القُرْآنَ رَبِيعَ قَلْبِي وَنُورَ صَدْرِي وَجَلَاءَ حُزْنِي وَذَهَابَ هَمِّي</div>
+        <div class="footer-text">"O Allah, make the Quran the spring of my heart, the light of my chest, the remover of my sadness, and the departure of my anxiety."</div>
+        <div class="credit">The Balanced Middle Path Academy · Ramadan 1447 / 2026</div>
+    </footer>
+</div>
+
+<script>
+    const quranData = [
+        {
+            day: 1,
+            juz: 1,
+            arabic: "الجزء الأول",
+            surahAr: "من سورة الفاتحة (١:١) إلى سورة البقرة (٢:١٤١)",
+            surahEn: "Al-Fatiha 1:1 – Al-Baqarah 2:141",
+            pages: "1 – 21",
+            special: false
+        },
+        {
+            day: 2,
+            juz: 2,
+            arabic: "الجزء الثاني",
+            surahAr: "من سورة البقرة (٢:١٤٢) إلى سورة البقرة (٢:٢٥٢)",
+            surahEn: "Al-Baqarah 2:142 – Al-Baqarah 2:252",
+            pages: "22 – 41",
+            special: false
+        },
+        {
+            day: 3,
+            juz: 3,
+            arabic: "الجزء الثالث",
+            surahAr: "من سورة البقرة (٢:٢٥٣) إلى سورة آل عمران (٣:٩٢)",
+            surahEn: "Al-Baqarah 2:253 – Aal-Imran 3:92",
+            pages: "42 – 61",
+            special: false
+        },
+        {
+            day: 4,
+            juz: 4,
+            arabic: "الجزء الرابع",
+            surahAr: "من سورة آل عمران (٣:٩٣) إلى سورة النساء (٤:٢٣)",
+            surahEn: "Aal-Imran 3:93 – An-Nisa 4:23",
+            pages: "62 – 81",
+            special: false
+        },
+        {
+            day: 5,
+            juz: 5,
+            arabic: "الجزء الخامس",
+            surahAr: "من سورة النساء (٤:٢٤) إلى سورة النساء (٤:١٤٧)",
+            surahEn: "An-Nisa 4:24 – An-Nisa 4:147",
+            pages: "82 – 101",
+            special: false
+        },
+        {
+            day: 6,
+            juz: 6,
+            arabic: "الجزء السادس",
+            surahAr: "من سورة النساء (٤:١٤٨) إلى سورة المائدة (٥:٨١)",
+            surahEn: "An-Nisa 4:148 – Al-Ma'idah 5:81",
+            pages: "102 – 121",
+            special: false
+        },
+        {
+            day: 7,
+            juz: 7,
+            arabic: "الجزء السابع",
+            surahAr: "من سورة المائدة (٥:٨٢) إلى سورة الأنعام (٦:١١٠)",
+            surahEn: "Al-Ma'idah 5:82 – Al-An'am 6:110",
+            pages: "122 – 141",
+            special: false
+        },
+        {
+            day: 8,
+            juz: 8,
+            arabic: "الجزء الثامن",
+            surahAr: "من سورة الأنعام (٦:١١١) إلى سورة الأعراف (٧:٨٧)",
+            surahEn: "Al-An'am 6:111 – Al-A'raf 7:87",
+            pages: "142 – 161",
+            special: false
+        },
+        {
+            day: 9,
+            juz: 9,
+            arabic: "الجزء التاسع",
+            surahAr: "من سورة الأعراف (٧:٨٨) إلى سورة الأنفال (٨:٤٠)",
+            surahEn: "Al-A'raf 7:88 – Al-Anfal 8:40",
+            pages: "162 – 181",
+            special: false
+        },
+        {
+            day: 10,
+            juz: 10,
+            arabic: "الجزء العاشر",
+            surahAr: "من سورة الأنفال (٨:٤١) إلى سورة التوبة (٩:٩٢)",
+            surahEn: "Al-Anfal 8:41 – At-Tawbah 9:92",
+            pages: "182 – 201",
+            special: false
+        },
+        {
+            day: 11,
+            juz: 11,
+            arabic: "الجزء الحادي عشر",
+            surahAr: "من سورة التوبة (٩:٩٣) إلى سورة هود (١١:٥)",
+            surahEn: "At-Tawbah 9:93 – Hud 11:5",
+            pages: "202 – 221",
+            special: false
+        },
+        {
+            day: 12,
+            juz: 12,
+            arabic: "الجزء الثاني عشر",
+            surahAr: "من سورة هود (١١:٦) إلى سورة يوسف (١٢:٥٢)",
+            surahEn: "Hud 11:6 – Yusuf 12:52",
+            pages: "222 – 241",
+            special: false
+        },
+        {
+            day: 13,
+            juz: 13,
+            arabic: "الجزء الثالث عشر",
+            surahAr: "من سورة يوسف (١٢:٥٣) إلى سورة إبراهيم (١٤:٥٢)",
+            surahEn: "Yusuf 12:53 – Ibrahim 14:52",
+            pages: "242 – 261",
+            special: false
+        },
+        {
+            day: 14,
+            juz: 14,
+            arabic: "الجزء الرابع عشر",
+            surahAr: "من سورة الحجر (١٥:١) إلى سورة النحل (١٦:١٢٨)",
+            surahEn: "Al-Hijr 15:1 – An-Nahl 16:128",
+            pages: "262 – 281",
+            special: false
+        },
+        {
+            day: 15,
+            juz: 15,
+            arabic: "الجزء الخامس عشر",
+            surahAr: "من سورة الإسراء (١٧:١) إلى سورة الكهف (١٨:٧٤)",
+            surahEn: "Al-Isra 17:1 – Al-Kahf 18:74",
+            pages: "282 – 301",
+            special: false
+        },
+        {
+            day: 16,
+            juz: 16,
+            arabic: "الجزء السادس عشر",
+            surahAr: "من سورة الكهف (١٨:٧٥) إلى سورة طه (٢٠:١٣٥)",
+            surahEn: "Al-Kahf 18:75 – Ta-Ha 20:135",
+            pages: "302 – 321",
+            special: false
+        },
+        {
+            day: 17,
+            juz: 17,
+            arabic: "الجزء السابع عشر",
+            surahAr: "من سورة الأنبياء (٢١:١) إلى سورة الحج (٢٢:٧٨)",
+            surahEn: "Al-Anbiya 21:1 – Al-Hajj 22:78",
+            pages: "322 – 341",
+            special: false
+        },
+        {
+            day: 18,
+            juz: 18,
+            arabic: "الجزء الثامن عشر",
+            surahAr: "من سورة المؤمنون (٢٣:١) إلى سورة الفرقان (٢٥:٢٠)",
+            surahEn: "Al-Mu'minun 23:1 – Al-Furqan 25:20",
+            pages: "342 – 361",
+            special: false
+        },
+        {
+            day: 19,
+            juz: 19,
+            arabic: "الجزء التاسع عشر",
+            surahAr: "من سورة الفرقان (٢٥:٢١) إلى سورة النمل (٢٧:٥٥)",
+            surahEn: "Al-Furqan 25:21 – An-Naml 27:55",
+            pages: "362 – 381",
+            special: false
+        },
+        {
+            day: 20,
+            juz: 20,
+            arabic: "الجزء العشرون",
+            surahAr: "من سورة النمل (٢٧:٥٦) إلى سورة العنكبوت (٢٩:٤٥)",
+            surahEn: "An-Naml 27:56 – Al-Ankabut 29:45",
+            pages: "382 – 401",
+            special: false
+        },
+        {
+            day: 21,
+            juz: 21,
+            arabic: "الجزء الحادي والعشرون",
+            surahAr: "من سورة العنكبوت (٢٩:٤٦) إلى سورة الأحزاب (٣٣:٣٠)",
+            surahEn: "Al-Ankabut 29:46 – Al-Ahzab 33:30",
+            pages: "402 – 421",
+            special: true
+        },
+        {
+            day: 22,
+            juz: 22,
+            arabic: "الجزء الثاني والعشرون",
+            surahAr: "من سورة الأحزاب (٣٣:٣١) إلى سورة يس (٣٦:٢٧)",
+            surahEn: "Al-Ahzab 33:31 – Ya-Sin 36:27",
+            pages: "422 – 441",
+            special: false
+        },
+        {
+            day: 23,
+            juz: 23,
+            arabic: "الجزء الثالث والعشرون",
+            surahAr: "من سورة يس (٣٦:٢٨) إلى سورة الزمر (٣٩:٣١)",
+            surahEn: "Ya-Sin 36:28 – Az-Zumar 39:31",
+            pages: "442 – 461",
+            special: true
+        },
+        {
+            day: 24,
+            juz: 24,
+            arabic: "الجزء الرابع والعشرون",
+            surahAr: "من سورة الزمر (٣٩:٣٢) إلى سورة فصلت (٤١:٤٦)",
+            surahEn: "Az-Zumar 39:32 – Fussilat 41:46",
+            pages: "462 – 481",
+            special: false
+        },
+        {
+            day: 25,
+            juz: 25,
+            arabic: "الجزء الخامس والعشرون",
+            surahAr: "من سورة فصلت (٤١:٤٧) إلى سورة الجاثية (٤٥:٣٧)",
+            surahEn: "Fussilat 41:47 – Al-Jathiyah 45:37",
+            pages: "482 – 501",
+            special: true
+        },
+        {
+            day: 26,
+            juz: 26,
+            arabic: "الجزء السادس والعشرون",
+            surahAr: "من سورة الأحقاف (٤٦:١) إلى سورة الذاريات (٥١:٣٠)",
+            surahEn: "Al-Ahqaf 46:1 – Adh-Dhariyat 51:30",
+            pages: "502 – 521",
+            special: false
+        },
+        {
+            day: 27,
+            juz: 27,
+            arabic: "الجزء السابع والعشرون",
+            surahAr: "من سورة الذاريات (٥١:٣١) إلى سورة الحديد (٥٧:٢٩)",
+            surahEn: "Adh-Dhariyat 51:31 – Al-Hadid 57:29",
+            pages: "522 – 541",
+            special: true
+        },
+        {
+            day: 28,
+            juz: 28,
+            arabic: "الجزء الثامن والعشرون",
+            surahAr: "من سورة المجادلة (٥٨:١) إلى سورة التحريم (٦٦:١٢)",
+            surahEn: "Al-Mujadila 58:1 – At-Tahrim 66:12",
+            pages: "542 – 561",
+            special: false
+        },
+        {
+            day: 29,
+            juz: 29,
+            arabic: "الجزء التاسع والعشرون",
+            surahAr: "من سورة الملك (٦٧:١) إلى سورة المرسلات (٧٧:٥٠)",
+            surahEn: "Al-Mulk 67:1 – Al-Mursalat 77:50",
+            pages: "562 – 581",
+            special: true
+        },
+        {
+            day: 30,
+            juz: 30,
+            arabic: "الجزء الثلاثون (جزء عمّ)",
+            surahAr: "من سورة النبأ (٧٨:١) إلى سورة الناس (١١٤:٦)",
+            surahEn: "An-Naba 78:1 – An-Nas 114:6",
+            pages: "582 – 604",
+            special: false
+        }
+    ];
+
+    const STORAGE_KEY = 'ramadan_quran_progress_2026';
+
+    function getProgress() {
+        try {
+            const data = localStorage.getItem(STORAGE_KEY);
+            return data ? JSON.parse(data) : {};
+        } catch {
+            return {};
+        }
+    }
+
+    function saveProgress(progress) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    }
+
+    function updateProgressBar() {
+        const progress = getProgress();
+        const count = Object.keys(progress).filter(k => progress[k]).length;
+        const pct = Math.round((count / 30) * 100);
+        document.getElementById('progressBar').style.width = pct + '%';
+        document.getElementById('completedCount').textContent = count;
+        document.getElementById('progressPercent').textContent = pct + '%';
+    }
+
+    function toggleDay(day) {
+        const progress = getProgress();
+        progress[day] = !progress[day];
+        saveProgress(progress);
+
+        const card = document.querySelector(`[data-day="${day}"]`);
+        card.classList.toggle('completed', progress[day]);
+        updateProgressBar();
+    }
+
+    function resetAll() {
+        if (confirm('هل تريد إعادة تعيين جميع التقدم؟\nReset all reading progress?')) {
+            localStorage.removeItem(STORAGE_KEY);
+            document.querySelectorAll('.day-card').forEach(c => c.classList.remove('completed'));
+            updateProgressBar();
+        }
+    }
+
+    function renderCards() {
+        const grid = document.getElementById('daysGrid');
+        const progress = getProgress();
+
+        quranData.forEach((item, idx) => {
+            const isCompleted = progress[item.day];
+            const card = document.createElement('div');
+            card.className = `day-card${item.special ? ' special' : ''}${isCompleted ? ' completed' : ''}`;
+            card.dataset.day = item.day;
+            card.style.animationDelay = `${idx * 0.04}s`;
+            card.onclick = () => toggleDay(item.day);
+
+            card.innerHTML = `
+                <div class="special-badge">✦ ليالي الوتر</div>
+                <div class="card-header">
+                    <div class="day-number">اليوم ${item.day} <small>/ Day ${item.day}</small></div>
+                    <div class="juz-badge">${item.arabic}</div>
+                    <div class="check-mark">✓</div>
+                </div>
+                <div class="card-body">
+                    <div class="surah-range">${item.surahAr}</div>
+                    <div class="details-row" dir="ltr">
+                        <div class="detail-item">
+                            <span class="detail-icon">📖</span>
+                            <span>${item.surahEn}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">📄</span>
+                            <span>pp. ${item.pages}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    renderCards();
+    updateProgressBar();
+</script>
+
+</body>
+</html>
